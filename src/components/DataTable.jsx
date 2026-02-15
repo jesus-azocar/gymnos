@@ -1,9 +1,11 @@
+import {useState} from 'react'
 import {
-  flexRender,
+  flexRender, 
+  getFilteredRowModel,
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-
+import { Input } from "@/components/ui/input"
 import {
   Table,
   TableBody,
@@ -20,13 +22,31 @@ const DataTable = function({
   data,
 }) 
 {
+  const [columnFilters, setColumnFilters] = useState(
+    []
+  );
   const table = useReactTable({
     data: data?? [],
     columns,
     getCoreRowModel: getCoreRowModel(),
+    onColumnFiltersChange: setColumnFilters,
+    getFilteredRowModel: getFilteredRowModel(),
+    state:{
+      columnFilters
+    }
   })
 
-  return (
+  return (<div>
+    <div className="flex items-center py-4">
+        <Input
+          placeholder="Filter emails..."
+          value={(table.getColumn("exercise")?.getFilterValue()) ?? ""}
+          onChange={ (event) =>
+            table.getColumn("exercise")?.setFilterValue(event.target.value)
+          }
+          className="max-w-sm"
+        />
+      </div>
     <div className="overflow-hidden rounded-md border">
       <Table>
         <TableHeader>
@@ -70,6 +90,7 @@ const DataTable = function({
           )}
         </TableBody>
       </Table>
+    </div>
     </div>
   )
 };

@@ -1,4 +1,5 @@
 import {useState, useEffect} from 'react'
+import {Trash2,Pencil} from 'lucide-react'
 import DataTable  from './DataTable';
 import axios from 'axios'
 import ExercisesForm from './forms/ExercisesForm.jsx'
@@ -21,6 +22,9 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 const Exercises = function(){
+    const [isOpen,setIsOpen] = useState(false);
+    const [isLoading,setIsLoading] = useState(true);
+    const [currentExercise,setCurrentExercise] = useState(null);
     const [exercises,setExercises] = useState([]);
 
     const cols = [
@@ -30,42 +34,27 @@ const Exercises = function(){
   },
   {
     accessorKey: "exercise",
-    header: "Exercise",
+    header: "Ejercicio",
   },
   {
     accessorKey: "exercise_type",
-    header: "Type",
+    header: "Tipo de Ejercicio",
   },
   {
     accessorKey: "pattern",
-    header: "Pattern",
+    header: "Patrón",
   },
   {
-    header: "Actions",
+    header: "Acciones",
     id: "actions",
     cell: ({ row }) => {
-      const payment = row.original
+    console.log("Ya ni se",row.original);
  
       return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
-               
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(payment.id)}
-            >
-              Copy payment ID
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
-            <DropdownMenuItem>View payment details</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+         <div class="flex justify-start"> 
+          <Pencil title="Editar" onClick={()=> { editExercise(exercise);  }}/>
+          <Trash2 title="Borrar"  />
+         </div>
       )
     },
   }
@@ -79,20 +68,35 @@ const Exercises = function(){
             setExercises(ex.data);        
         }catch(e){
             console.log(e);
+        }finally{
+          setIsLoading(false);
         }
     };
 
     useEffect(()=>{
         fetchExercises();
     },[]);
+
+    const newExercise = function(){
+      setCurrentExercise(null);
+      setIsOpen(true);
+    };
+
+    const editExercise = function(exercise){
+      setCurrentExercise(exercise);
+      setIsOpen(true);
+    };
+    if(isLoading){
+      return (<div>Cargando...</div>);
+    }
     return (<div>
         <h2 className='text-xl pb-4'>Ejercicios</h2>
-        <Dialog>
-  <DialogTrigger>Agregar Nuevo</DialogTrigger>
-  <DialogContent>
+        <Dialog open={isOpen}>
+  <button onClick={newExercise}>Agregar Nuevo</button>
+  <DialogContent className="modal">
     <DialogHeader>
       <DialogTitle>Nuevo Ejercicio</DialogTitle> 
-        <ExercisesForm fetchExercises={fetchExercises}/> 
+        <ExercisesForm currentExercise={currentExercise} fetchExercises={fetchExercises}/> 
     </DialogHeader>
   </DialogContent>
 </Dialog>

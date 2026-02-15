@@ -47,6 +47,7 @@ function App() {
   return (
     <><BrowserRouter>
     <MainMenu auth={auth} setAuth={updateAuthentication}/>
+    <div className="m-5">
       <Routes>
         <Route path="/login" element={
           <Login auth={auth} setAuth={updateAuthentication}/>}/>
@@ -56,6 +57,7 @@ function App() {
         <Route path="/customers" element={<Customers/>}/>
         </Route>
       </Routes>
+      </div>
     </BrowserRouter>
     <Toaster/>
     </>

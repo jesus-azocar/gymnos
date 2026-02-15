@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -125,7 +126,39 @@
   }
 }
 
+
+
 body,#root{
   min-width: 100vw;
   min-height: 100vh;
+  font-family: Inter !important;
+  background-color: #0c0a09;
+  color:#a6a09b;
+}
+
+.mainmenuitem,.modal label,.modal h3,.text-foreground{
+  color:#fbfbfe;
+}
+
+.modal{
+  background:#1c1917;
+  border:none !important;
+}
+
+.modal input{
+  border-radius:0.25em !important;
+  border: 1px solid oklch(1 0 0 / 15%);
+}
+[data-slot=dialog-close]{
+  background: transparent !important;
+  padding:0;
+}
+
+.submitForm{
+  background-color: #8e51ff;
+  color:#fbfbfe;
+}
+
+[data-slot=table-body] tr, *{
+  border-color:#222222 !important;
 }

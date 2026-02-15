@@ -18,7 +18,7 @@ const MainMenu = function({auth,setAuth}){
   if(!auth){
     return (<div></div>);
   }
-    return (<header className="sticky top-0 z-50 w-full border-b border-slate-800 bg-slate-950/95 backdrop-blur supports-[backdrop-filter]:bg-slate-950/60">
+    return (<header className="sticky top-0 z-50 w-full backdrop-blur supports-[backdrop-filter]:bg-slate-950/60">
       <div className="container flex h-16 items-center justify-between">
         
         {/* Logo o Nombre de la App */}
@@ -31,8 +31,8 @@ const MainMenu = function({auth,setAuth}){
           <NavigationMenuLink 
           className={cn(
                   navigationMenuTriggerStyle(),
-                  "bg-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-50 focus:bg-slate-800 focus:text-slate-50"
-                )}
+                  "mainmenuitem bg-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-50 focus:bg-slate-800 focus:text-slate-50"
+              )}
            asChild  >
             <Link to="/">Home</Link>
           </NavigationMenuLink>
@@ -41,7 +41,7 @@ const MainMenu = function({auth,setAuth}){
           <NavigationMenuLink 
           className={cn(
                   navigationMenuTriggerStyle(),
-                  "bg-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-50 focus:bg-slate-800 focus:text-slate-50"
+                  "mainmenuitem bg-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-50 focus:bg-slate-800 focus:text-slate-50"
                 )}
           asChild >
             <Link to="/exercises">Exercises</Link>
